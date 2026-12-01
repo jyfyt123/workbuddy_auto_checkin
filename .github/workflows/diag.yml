@@ -1,0 +1,21 @@
+name: Diag Token
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check secret metadata
+        env:
+          WB_ACCESS_TOKEN: ${{ secrets.WB_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, hashlib
+          t = os.environ.get("WB_ACCESS_TOKEN", "")
+          print("SECRET_LEN", len(t))
+          print("SECRET_SHA8", hashlib.sha256(t.encode()).hexdigest()[:8])
+          print("SECRET_NEWLINE", "\n" in t or "\r" in t)
+          print("SECRET_PREFIX", t[:8] if len(t) > 8 else "SHORT:" + t)
+          PY
