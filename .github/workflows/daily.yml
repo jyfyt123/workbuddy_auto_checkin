@@ -44,19 +44,6 @@ jobs:
           "$PY" -c 'import sys; print("使用解释器:", sys.executable, sys.version.split()[0])'
           echo "python_path=$PY" >> "$GITHUB_OUTPUT"
 
-# diagnostic step injected temporarily
-      - name: Token diagnostics (no plaintext)
-        env:
-          TOKEN: ${{ secrets.WB_ACCESS_TOKEN }}
-        run: |
-          python3 - <<'PY'
-          import os, hashlib
-          t = os.environ.get("TOKEN", "")
-          print("SECRET_LEN", len(t))
-          print("SECRET_SHA8", hashlib.sha256(t.encode()).hexdigest()[:8])
-          print("SECRET_HAS_NEWLINE", "\n" in t or "\r" in t)
-          print("SECRET_PREFIX", t[:10] if t else "EMPTY")
-          PY
       - name: 执行签到
         id: run
         env:
